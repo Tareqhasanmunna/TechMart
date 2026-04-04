@@ -1,0 +1,57 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model CheckoutSummary
+
+
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+<div class="container mt-4">
+    <h2> Checkout</h2>
+    <hr />
+
+    <div class="row">
+        <div class="col-md-5 order-md-2 mb-4">
+            <h4 class="d-flex justify-content-between align-items-center mb-3">
+                <span class="text-muted">Your Order Summary</span>
+            </h4>
+            <ul class="list-group mb-3">
+                <li class="list-group-item d-flex justify-content-between">
+                    <span>Subtotal</span>
+                    <strong>$@Model.Subtotal.ToString("0.00")</strong>
+                </li>
+                <li class="list-group-item d-flex justify-content-between">
+                    <span>Tax (10%)</span>
+                    <strong>$@Model.Tax.ToString("0.00")</strong>
+                </li>
+                <li class="list-group-item d-flex justify-content-between bg-light">
+                    <span>Shipping</span>
+                    <strong>$@Model.Shipping.ToString("0.00")</strong>
+                </li>
+                <li class="list-group-item d-flex justify-content-between">
+                    <span>Total (USD)</span>
+                    <strong>$@Model.TotalAmount.ToString("0.00")</strong>
+                </li>
+            </ul>
+        </div>
+
+        <div class="col-md-7 order-md-1">
+            <h4 class="mb-3">Shipping Address</h4>
+            
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            <form asp-controller="Checkout" asp-action="PlaceOrder" method="post">
+                <div class="mb-3">
+                    <label for="shippingAddress" class="form-label">Full Address</label>
+                    <textarea class="form-control" id="shippingAddress" name="shippingAddress" rows="3" required placeholder="123 Main St, City, Country, Zip"></textarea>
+                </div>
+                <hr class="mb-4">
+                <button class="btn btn-primary btn-lg w-100" type="submit">Place Order</button>
+            </form>
+        </div>
+    </div>
+</div>

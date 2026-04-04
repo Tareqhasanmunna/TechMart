@@ -1,0 +1,68 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model TechMart.Domain.Entities.Order
+
+@{
+    ViewData["Title"] = "Order Confirmation";
+}
+
+<div class="container mt-5">
+    <div class="alert alert-success text-center">
+        <h1 class="display-4"><i class="bi bi-check-circle-fill"></i></h1>
+        <h2>Thank you for your order!</h2>
+        <p class="lead">Your order has been placed successfully and is now processing.</p>
+    </div>
+
+    <div class="card mt-4">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Order Details - #@Model.Id</h4>
+        </div>
+        <div class="card-body">
+            <div class="row mb-3">
+                <div class="col-sm-6">
+                    <strong>Order Date:</strong> @Model.OrderDate.ToString("f")<br />
+                    <strong>Status:</strong> <span class="badge bg-info">@Model.Status</span>
+                </div>
+                <div class="col-sm-6 text-end">
+                    <strong>Shipping Address:</strong><br />
+                    @Model.ShippingAddress
+                </div>
+            </div>
+
+            <table class="table table-bordered mt-3">
+                <thead class="table-light">
+                    <tr>
+                        <th>Product</th>
+                        <th>Quantity</th>
+                        <th>Unit Price</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.OrderItems)
+                    {
+                        <tr>
+                            <td>@item.Product.Name</td>
+                            <td>@item.Quantity</td>
+                            <td>$@item.UnitPrice.ToString("0.00")</td>
+                            <td>$@((item.Quantity * item.UnitPrice).ToString("0.00"))</td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="3" class="text-end"><strong>Grand Total:</strong></td>
+                        <td><strong>$@Model.TotalAmount.ToString("0.00")</strong></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+
+    <div class="text-center mt-4">
+        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-primary">Return to Home</a>
+    </div>
+</div>
