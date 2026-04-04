@@ -59,3 +59,21 @@ Follow these steps to set up and run the project locally.
 ```bash
 git clone [https://github.com/yourusername/TechMart.git](https://github.com/yourusername/TechMart.git)
 cd TechMart
+```
+### Screenshots
+
+### Home
+<img src="OutputImages/HomeScreen.png" alt="Home View" width="600">
+
+### Empty Cart
+<img src="OutputImages/EmptyCart.png" alt="Empty Cart View" width="600">
+
+### Cart
+<img src="OutputImages/ProductInCart.png" alt="Cart View" width="600">
+
+### Checkout Module
+<img src="OutputImages/Checkout.png" alt="Checkout View" width="600">
+
+### Order Confirmation
+<img src="OutputImages/OrderConfirmation.png" alt="Order Confiramtion View" width="600">
+
